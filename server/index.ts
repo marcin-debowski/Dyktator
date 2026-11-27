@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lanAddresses, startServer } from './app';
+import { lanAddresses, publicUrls, startServer } from './app';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT ?? 3000);
@@ -13,11 +13,18 @@ const srv = startServer({
 
 srv.ready.then((p) => {
   const ips = lanAddresses();
+  const pub = publicUrls();
   console.log('');
   console.log('  DYKTATOR – serwer gry działa');
   console.log('');
   console.log(`  Ten laptop (Host):   http://localhost:${p}/host`);
-  if (ips.length) {
+  if (pub.length) {
+    console.log('  Tablet (Zegar) – wpisz w przeglądarce:');
+    for (const u of pub) console.log(`      ${u}/zegar`);
+  } else if (process.env.IN_DOCKER) {
+    console.log('  Uruchomiono w Dockerze – ustaw PUBLIC_URL=http://<ip-laptopa>:3000,');
+    console.log('  żeby host pokazywał tabletowi poprawny adres (ipconfig / ifconfig).');
+  } else if (ips.length) {
     console.log('  Tablet (Zegar) – wpisz w przeglądarce:');
     console.log(`      http://${ips[0]}:${p}/zegar`);
     if (ips.length > 1) {

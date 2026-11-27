@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+dyktator-spec
+*.log
+.git
+.vscode
+Dyktator.bat
+**/*.test.ts
+game/__tests__

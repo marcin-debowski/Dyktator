@@ -38,6 +38,17 @@ export function lanAddresses(): string[] {
   return out.sort((a, b) => score(a) - score(b)).map((x) => x.ip);
 }
 
+/**
+ * Publiczne adresy aplikacji z PUBLIC_URL (po przecinku), np. „http://192.168.0.56:3000”.
+ * Potrzebne w Dockerze i w chmurze, gdzie serwer nie widzi adresu, pod którym widzą go inni.
+ */
+export function publicUrls(): string[] {
+  return (process.env.PUBLIC_URL ?? '')
+    .split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
 export interface ServerOptions {
   port: number;
   host?: string;
@@ -50,11 +61,18 @@ export function startServer(opts: ServerOptions) {
   const store = opts.store ?? fileStore(opts.dataDir ?? path.resolve('data/games'));
   let actualPort = opts.port;
   const rooms = new RoomManager(store, {
-    lanUrls: () => lanAddresses().map((ip) => `http://${ip}:${actualPort}`),
+    lanUrls: () => {
+      const pub = publicUrls();
+      return pub.length ? pub : lanAddresses().map((ip) => `http://${ip}:${actualPort}`);
+    },
   });
 
   const staticDir = opts.staticDir;
   const server = http.createServer((req, res) => {
+    if (req.url === '/healthz') {
+      res.writeHead(200, { 'content-type': 'text/plain' }).end('ok');
+      return;
+    }
     if (!staticDir || !fs.existsSync(staticDir)) {
       res.writeHead(503, { 'content-type': 'text/plain; charset=utf-8' });
       res.end('Brak zbudowanego frontendu. Uruchom: npm run build (albo npm start).');

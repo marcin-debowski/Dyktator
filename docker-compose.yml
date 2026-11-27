@@ -1,0 +1,23 @@
+# Uruchomienie:  docker compose up -d --build
+# Laptop:  http://localhost:3000/host
+# Tablet:  adres z PUBLIC_URL + /zegar
+# Uwaga: nie uruchamiaj jednocześnie `npm start` – oba chcą port 3000.
+services:
+  dyktator:
+    build: .
+    image: dyktator:latest
+    container_name: dyktator
+    restart: unless-stopped
+    ports:
+      # Port na laptopie (domyślnie 3000). Zmień, jeśli 3000 jest zajęty: HOST_PORT=3001
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      # Adres laptopa w sieci Wi-Fi (ipconfig → „Adres IPv4”). Host pokaże go tabletowi.
+      # Można podać kilka po przecinku. Ustaw w pliku .env albo przy starcie:
+      #   PUBLIC_URL=http://192.168.0.56:3000 docker compose up -d
+      PUBLIC_URL: ${PUBLIC_URL:-}
+    volumes:
+      - dyktator-data:/data
+
+volumes:
+  dyktator-data:

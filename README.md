@@ -59,6 +59,29 @@ Adres zależy od sieci. Przy hotspocie Windows to zwykle `192.168.137.1`, w domo
 
 ---
 
+## Uruchomienie w Dockerze
+
+Zamiast `npm start` można uruchomić gotowy kontener. Node.js nie jest wtedy potrzebny, wystarczy Docker Desktop.
+
+1. Sprawdź adres laptopa w Wi-Fi: w terminalu `ipconfig` → „Adres IPv4” karty Wi-Fi, np. `192.168.0.56`.
+2. W folderze aplikacji uruchom (PowerShell):
+   ```powershell
+   $env:PUBLIC_URL="http://192.168.0.56:3000"; docker compose up -d --build
+   ```
+   W bashu: `PUBLIC_URL=http://192.168.0.56:3000 docker compose up -d --build`.
+   Możesz też wpisać `PUBLIC_URL=http://192.168.0.56:3000` do pliku `.env` obok `docker-compose.yml` i uruchamiać samo `docker compose up -d`.
+3. Laptop: `http://localhost:3000/host`. Tablet: `http://192.168.0.56:3000/zegar`. Ten sam adres pokaże ekran kodu gry.
+
+- `PUBLIC_URL` jest potrzebne, bo w kontenerze serwer nie zna adresu laptopa w sieci i bez tego pokazałby tabletowi wewnętrzny adres Dockera.
+- Zapisy gier są w wolumenie `dyktator-data`, więc przetrwają restart i przebudowę kontenera.
+- Zatrzymanie: `docker compose down`. Gry zostają w wolumenie; `docker compose down -v` usuwa je też.
+- Logi: `docker logs -f dyktator`. Stan: `docker ps` (kolumna STATUS pokazuje `healthy`).
+- **Nie uruchamiaj jednocześnie `npm start`.** Oba chcą port 3000, a wtedy tablet trafia na ten drugi serwer. Inny port: `$env:HOST_PORT="3001"` i `PUBLIC_URL` z `:3001`.
+- Jeśli tablet się nie łączy, zezwól w zaporze Windows na **Docker Desktop Backend** w sieciach prywatnych.
+- Obraz zbudowany z internetem działa potem offline. Przed wyjazdem zrób raz `docker compose build`.
+
+---
+
 ## Jak grać w aplikacji (skrót dla hosta)
 
 | Faza | Co robi host |

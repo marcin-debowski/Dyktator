@@ -13,6 +13,8 @@ export type ClientMessage =
   /** Porzuca bieżącą grę i zakłada nową (ten sam host). */
   | { t: 'host:abandon' }
   | { t: 'clock:join'; code: string }
+  /** Zegar sam odłącza się od gry (ukryta opcja na tablecie). */
+  | { t: 'clock:leave' }
   | { t: 'ping' };
 
 export interface HostSession {

@@ -80,7 +80,7 @@ function AgendaHero({ a }: { a: Extract<PublicAnnouncement, { kind: 'agenda' }> 
       <div className="display" style={{ fontSize: 30, letterSpacing: 6, color: dem ? 'var(--dem-ink)' : 'var(--kom-ink)' }}>
         Uchwalono agendę{a.random ? ' (losowa)' : ''}
       </div>
-      <div className="display" style={{ fontWeight: 700, fontSize: 132, lineHeight: 1, letterSpacing: 4, color: '#fff' }}>
+      <div className="display announce-word" style={{ fontWeight: 700, fontSize: 132, lineHeight: 1, letterSpacing: 4, color: '#fff' }}>
         {dem ? 'Demokratyczną' : 'Komunistyczną'}
       </div>
       {count === 4 && (
@@ -97,7 +97,7 @@ function VoteHero({ a, rejections }: { a: Extract<PublicAnnouncement, { kind: 'v
     return (
       <Hero bg="var(--surface)" border="var(--border)">
         <div className="display" style={{ fontSize: 30, letterSpacing: 6, color: 'var(--text-2)' }}>Głosowanie</div>
-        <div className="display" style={{ fontWeight: 700, fontSize: 132, lineHeight: 1.15, letterSpacing: 4 }}>Unieważnione</div>
+        <div className="display announce-word" style={{ fontWeight: 700, fontSize: 132, lineHeight: 1.15, letterSpacing: 4 }}>Unieważnione</div>
         <div style={{ fontSize: 22, color: 'var(--text-2)', marginTop: 8 }}>
           {a.annulled === 'leader'
             ? 'Lider został wyeliminowany – rola lidera przechodzi na następnego gracza.'
@@ -113,7 +113,7 @@ function VoteHero({ a, rejections }: { a: Extract<PublicAnnouncement, { kind: 'v
       <div className="display" style={{ fontSize: 30, letterSpacing: 6, color: ok ? 'var(--ok-light)' : 'var(--gold-light)' }}>
         Wynik głosowania
       </div>
-      <div className="display" style={{ fontWeight: 700, fontSize: 132, lineHeight: 1.15, letterSpacing: 4, color: '#fff' }}>
+      <div className="display announce-word" style={{ fontWeight: 700, fontSize: 132, lineHeight: 1.15, letterSpacing: 4, color: '#fff' }}>
         {ok ? 'Przyjęte' : 'Odrzucone'}
       </div>
       <div style={{ display: 'flex', gap: 16, marginTop: 8 }}>

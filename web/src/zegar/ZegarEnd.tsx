@@ -15,7 +15,7 @@ export function ZegarLastChance({ state, now }: { state: PublicState; now: numbe
 
       <div className="announce-pop" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, background: 'var(--kom-bg)', border: '2px solid var(--kom)', borderRadius: 20, padding: 28 }}>
         <div className="display" style={{ fontSize: 28, letterSpacing: 6, color: 'var(--kom-ink)' }}>Komuniści uchwalili 5 agend</div>
-        <div className="display" style={{ fontWeight: 700, fontSize: 76, lineHeight: 1.05, letterSpacing: 3, color: '#fff', textAlign: 'center' }}>
+        <div className="display announce-word" style={{ fontWeight: 700, fontSize: 76, lineHeight: 1.05, letterSpacing: 3, color: '#fff', textAlign: 'center' }}>
           Demokraci, wskażcie Dyktatora!
         </div>
         {tv && (
@@ -66,7 +66,7 @@ export function ZegarGameOver({ state }: { state: PublicState }) {
 
       <div className="announce-pop" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, background: c.bg, border: `2px solid ${c.main}`, borderRadius: 20, padding: '28px 32px' }}>
         <div className="display" style={{ fontSize: 26, letterSpacing: 6, color: c.card }}>Wygrywają</div>
-        <div className="display" style={{ fontWeight: 700, fontSize: 120, lineHeight: 1, letterSpacing: 6, color: '#fff' }}>{winnerName(r.winner)}</div>
+        <div className="display announce-word" style={{ fontWeight: 700, fontSize: 120, lineHeight: 1, letterSpacing: 6, color: '#fff' }}>{winnerName(r.winner)}</div>
         <div style={{ fontSize: 20, color: c.card, textAlign: 'center' }}>{reasonText(r.reason, accused)}</div>
       </div>
 

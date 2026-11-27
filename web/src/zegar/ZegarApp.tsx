@@ -7,6 +7,8 @@ import { ZegarGameOver, ZegarLastChance } from './ZegarEnd';
 import { ZegarKod } from './ZegarKod';
 import { ZegarPhase } from './ZegarPhase';
 import { ZegarWaiting } from './ZegarWaiting';
+import { ScreenTransition, type EnterVariant } from './ScreenTransition';
+import { HiddenLeave } from './HiddenLeave';
 
 const CODE_KEY = 'dyktator.zegar.code';
 /** Jak długo pokazywać ogłoszenie (albo do kolejnej akcji hosta). */
@@ -98,17 +100,53 @@ export function ZegarApp() {
     a !== null && a.seq === state.seq && now - a.at < ANNOUNCE_MS && (state.phase === 'nomination' || state.phase === 'agenda' || state.phase === 'voting');
 
   let screen;
-  if (state.phase === 'setup' || state.phase === 'roleDraw') screen = <ZegarWaiting state={state} code={code} />;
-  else if (state.phase === 'gameOver') screen = <ZegarGameOver state={state} />;
-  else if (state.phase === 'lastChance') screen = <ZegarLastChance state={state} now={now} />;
-  else if (showAnnouncement) screen = <ZegarAnnouncement state={state} announcement={a!} />;
-  else screen = <ZegarPhase state={state} now={now} />;
+  let key: string;
+  let enter: EnterVariant = 'soft';
+  let sweep: string | undefined;
+  if (state.phase === 'setup' || state.phase === 'roleDraw') {
+    screen = <ZegarWaiting state={state} code={code} />;
+    key = 'waiting';
+  } else if (state.phase === 'gameOver') {
+    screen = <ZegarGameOver state={state} />;
+    key = 'gameOver';
+    enter = 'big';
+    sweep = state.result?.winner === 'kom' ? '#D6453B' : '#4A86E0';
+  } else if (state.phase === 'lastChance') {
+    screen = <ZegarLastChance state={state} now={now} />;
+    key = 'lastChance';
+    enter = 'big';
+    sweep = '#D6453B';
+  } else if (showAnnouncement) {
+    screen = <ZegarAnnouncement state={state} announcement={a!} />;
+    key = `ann-${a!.seq}`;
+    enter = 'big';
+    sweep =
+      a!.kind === 'agenda'
+        ? a!.faction === 'dem' ? '#4A86E0' : '#D6453B'
+        : a!.annulled ? '#A8A29A' : a!.accepted ? '#2F7A4A' : '#E9B949';
+  } else {
+    screen = <ZegarPhase state={state} now={now} />;
+    key = 'phase';
+  }
 
   return (
     <>
       <OfflineBar show={offline} text="Brak połączenia z laptopem hosta – łączę ponownie…" />
       <Stage width={1280} height={800}>
-        {screen}
+        <div style={{ position: 'relative', width: 1280, height: 800 }}>
+          <ScreenTransition screenKey={key} enter={enter} sweep={sweep}>
+            {screen}
+          </ScreenTransition>
+          <HiddenLeave
+            onLeave={() => {
+              sock?.send({ t: 'clock:leave' });
+              localStorage.removeItem(CODE_KEY);
+              setCode(null);
+              setState(null);
+              setError('');
+            }}
+          />
+        </div>
       </Stage>
     </>
   );

@@ -28,9 +28,10 @@ export function HostTopBar({ hidden, setHidden, title }: { hidden: boolean; setH
   return (
     <>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16, background: 'var(--surface)', borderRadius: 14, padding: '14px 20px' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
           <div className="display" style={{ fontWeight: 700, fontSize: 24, letterSpacing: 4 }}>Dyktator</div>
-          <div style={{ fontSize: 14, color: 'var(--text-3)' }}>{title ?? `Panel hosta · Runda ${state.round}`}</div>
+          <div style={{ fontSize: 14, color: 'var(--text-3)' }}>{title ?? `Runda ${state.round}`}</div>
+          <GameCodeChip code={payload.code} connected={payload.clockConnected} onClick={() => setMenu(true)} />
         </div>
 
         {showSteps && (
@@ -138,6 +139,36 @@ export function HostTopBar({ hidden, setHidden, title }: { hidden: boolean; setH
         />
       )}
     </>
+  );
+}
+
+/** Kod gry + status Zegara (zielona kropka = połączony). Klik otwiera menu z opcją nowego kodu. */
+export function GameCodeChip({ code, connected, onClick }: { code: string; connected: boolean; onClick?: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={!onClick}
+      title={connected ? 'Zegar połączony' : 'Zegar niepołączony – wpisz ten kod na tablecie'}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        minHeight: 36,
+        padding: '0 12px',
+        borderRadius: 999,
+        border: `1px solid ${connected ? 'var(--ok)' : 'var(--gold)'}`,
+        background: connected ? 'var(--ok-bg)' : 'var(--gold-bg)',
+        color: 'var(--text-2)',
+        fontSize: 13,
+        cursor: onClick ? 'pointer' : 'default',
+      }}
+    >
+      <span style={{ width: 8, height: 8, borderRadius: '50%', background: connected ? 'var(--ok-dot)' : 'var(--gold)' }} />
+      Kod
+      <span className="display tabular" style={{ fontSize: 18, letterSpacing: 3, color: 'var(--text)' }}>{code}</span>
+      {!connected && <span style={{ color: 'var(--gold)' }}>· brak Zegara</span>}
+    </button>
   );
 }
 

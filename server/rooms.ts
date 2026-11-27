@@ -215,6 +215,11 @@ export class RoomManager {
         return this.attachHost(conn, this.createGame());
       }
 
+      case 'clock:leave': {
+        if (conn.kind === 'clock') this.detach(conn);
+        return;
+      }
+
       case 'clock:join': {
         const room = this.findByCode(String(msg.code));
         if (!room) return conn.send({ t: 'clock:notFound' });

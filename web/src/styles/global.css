@@ -256,11 +256,11 @@ input::placeholder {
 
 /* ---------- Animacje ---------- */
 @keyframes announce-pop {
-  from { transform: scale(0.96); opacity: 0; }
+  from { transform: translateY(30px) scale(0.95); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
 .announce-pop {
-  animation: announce-pop 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation: announce-pop 600ms 260ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
 }
 
 @keyframes pulse {
@@ -277,7 +277,7 @@ input::placeholder {
   100% { transform: scale(1); }
 }
 .slot-fresh {
-  animation: fresh-slot 700ms 250ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  animation: fresh-slot 700ms 900ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
 }
 
 .waiting-dots::after {
@@ -315,8 +315,88 @@ input::placeholder {
   background: #3a1a17 !important;
 }
 
+/* ---------- Przejścia między ekranami Zegara ---------- */
+.scr {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+/* Stary ekran: rozpływa się z lekkim przybliżeniem i rozmyciem. */
+.scr-out {
+  z-index: 1;
+  pointer-events: none;
+  animation: scr-out 380ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+@keyframes scr-out {
+  to { opacity: 0; transform: scale(1.03); filter: blur(8px); }
+}
+/* Nowy ekran nad starym, przezroczysty na starcie. */
+.scr-in-soft,
+.scr-in-big {
+  z-index: 2;
+  background: transparent;
+}
+.scr-in-soft {
+  animation: scr-in-soft 500ms 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes scr-in-soft {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.scr-in-big {
+  animation: scr-in-big 420ms 260ms ease-out both;
+}
+@keyframes scr-in-big {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Pas w kolorze wyniku przechodzący przez ekran. */
+.scr-sweep {
+  position: absolute;
+  z-index: 3;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 70%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--sweep) 35%, var(--sweep) 65%, transparent);
+  opacity: 0.55;
+  transform: translateX(-130%) skewX(-14deg);
+  animation: scr-sweep 950ms cubic-bezier(0.65, 0, 0.25, 1) forwards;
+}
+@keyframes scr-sweep {
+  to { transform: translateX(240%) skewX(-14deg); }
+}
+/* Duże słowo ogłoszenia odsłania się od dołu. */
+.announce-word {
+  animation: word-reveal 800ms 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes word-reveal {
+  from { opacity: 0; transform: translateY(24px) scale(1.12); filter: blur(10px); letter-spacing: 18px; }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Ukryte odłączanie Zegara – pasek postępu przytrzymania. */
+.hold-progress {
+  position: absolute;
+  left: 16px;
+  bottom: 4px;
+  height: 3px;
+  width: 0;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0.7;
+  animation: hold-progress linear forwards;
+}
+@keyframes hold-progress {
+  from { width: 0; }
+  to { width: calc(100% - 32px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .announce-pop, .timer-expired, .slot-fresh, .flip-inner, .waiting-dots::after { animation: none !important; }
+  .announce-pop, .timer-expired, .slot-fresh, .flip-inner, .waiting-dots::after,
+  .scr-in-soft, .scr-in-big, .announce-word { animation: none !important; }
+  .scr-out, .scr-sweep { display: none; }
 }
 
 .row-pick:hover {

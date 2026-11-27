@@ -4,6 +4,7 @@ import { findPlayer } from '../../../game/rules';
 import { FACTION_COLORS, reasonText, winnerName } from '../ui/game-ui';
 import { useHost } from './HostApp';
 import { LogPanel } from './HostPanel';
+import { GameCodeChip } from './HostTopBar';
 import { ConfirmModal } from './modals';
 
 export function HostGameOver() {
@@ -17,9 +18,10 @@ export function HostGameOver() {
     <div style={{ minHeight: '100vh', padding: 24 }}>
       <div style={{ maxWidth: 1440, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, background: 'var(--surface)', borderRadius: 14, padding: '14px 20px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
             <div className="display" style={{ fontWeight: 700, fontSize: 24, letterSpacing: 4 }}>Dyktator</div>
-            <div style={{ fontSize: 14, color: 'var(--text-3)' }}>Panel hosta · Koniec gry</div>
+            <div style={{ fontSize: 14, color: 'var(--text-3)' }}>Koniec gry</div>
+            <GameCodeChip code={payload.code} connected={payload.clockConnected} />
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" className="btn" disabled={!payload.canUndo} onClick={() => setConfirmUndo(true)}>

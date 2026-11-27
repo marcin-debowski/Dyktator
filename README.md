@@ -45,6 +45,7 @@ Adres zależy od sieci. Przy hotspocie Windows to zwykle `192.168.137.1`, w domo
 - **Tablet poziomo**, ustaw wyłączanie ekranu na „nigdy” (albo jak najdłużej). Przeglądarka po zwykłym `http://` nie może sama blokować wygaszania.
 - Na tablecie warto dodać stronę do ekranu głównego („Dodaj do ekranu głównego”), wtedy otwiera się na pełnym ekranie.
 - **Odświeżenie strony nic nie psuje.** Zegar pamięta kod i sam się połączy, host wraca do swojej gry.
+- **Odłączenie Zegara na tablecie:** przytrzymaj logo „DYKTATOR” w lewym górnym rogu przez 2 sekundy i potwierdź „Odłącz”. Tablet wróci do ekranu wpisywania kodu. Z laptopa to samo zrobi „Wygeneruj nowy kod”.
 - **Restart serwera nic nie psuje.** Każde zdarzenie jest od razu zapisywane do `data/games/<id>.json`. Po ponownym `npm start` gra jest dalej tam, gdzie była.
 - **Laptop padł albo trzeba zmienić urządzenie hosta?** Na innym urządzeniu można przejąć grę kodem gry i PIN-em hosta.
 - Inny port: `set PORT=8080 && npm start` (Windows) albo `PORT=8080 npm start` (Mac/Linux).

@@ -57,6 +57,23 @@ describe('RoomManager', () => {
     expect(clock.last('host:error')?.message).toMatch(/uprawnień/);
   });
 
+  it('Zegar może sam się odłączyć – host od razu to widzi', () => {
+    const { rooms, host, session } = setup();
+    const clock = new FakeConn();
+    rooms.handle(clock, { t: 'clock:join', code: session.code });
+    expect(host.last('host:state')?.clockConnected).toBe(true);
+    rooms.handle(clock, { t: 'clock:leave' });
+    expect(host.last('host:state')?.clockConnected).toBe(false);
+    expect(clock.roomId).toBeNull();
+  });
+
+  it('host nie może się „odłączyć jako Zegar”', () => {
+    const { rooms, host } = setup();
+    rooms.handle(host, { t: 'clock:leave' });
+    expect(host.kind).toBe('host');
+    expect(host.roomId).not.toBeNull();
+  });
+
   it('nowy kod rozłącza dotychczasowy Zegar', () => {
     const { rooms, host, session } = setup();
     const clock = new FakeConn();

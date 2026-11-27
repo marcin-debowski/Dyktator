@@ -29,7 +29,7 @@ export function HostLastChance() {
   return (
     <div style={{ minHeight: '100vh', padding: 24 }}>
       <div style={{ maxWidth: 1440, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20 }}>
-        <HostTopBar hidden={hidden} setHidden={setHidden} title="Panel hosta · Ostatnia szansa" />
+        <HostTopBar hidden={hidden} setHidden={setHidden} title="Ostatnia szansa" />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 18px', borderRadius: 12, background: 'var(--kom-bg)', border: '1px solid var(--kom)', color: 'var(--kom-card)', fontSize: 15, lineHeight: 1.5 }}>
           Komuniści uchwalili 5 agend, a Dyktator żyje. Wszyscy żyjący wspólnie wskazują, kto jest Dyktatorem – wpisz, kto na kogo głosuje.

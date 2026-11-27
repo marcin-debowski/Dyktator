@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zegar – ogłoszenie agendy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F2EDE4}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #141417; color: #F2EDE4; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 40px; gap: 24px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 6px; text-transform: uppercase">Dyktator</div>
+    <div style="font-family: Oswald, sans-serif; font-size: 22px; letter-spacing: 2px; color: #A8A29A; text-transform: uppercase">Runda 4 · koniec rundy</div>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #3A1513; border: 2px solid #D6453B; border-radius: 20px; padding: 32px">
+    <div style="font-family: Oswald, sans-serif; font-size: 30px; letter-spacing: 6px; text-transform: uppercase; color: #F5B5AE">Uchwalono agendę</div>
+    <div style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 132px; line-height: 1; letter-spacing: 4px; text-transform: uppercase; color: #FFFFFF">Komunistyczną</div>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 20px; color: #F8D3CE">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      Komunistom brakuje już tylko 1 agendy do przejęcia władzy
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div style="background: #1E1E23; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; color: #7FB0F5">Demokraci</div>
+        <div style="font-family: Oswald, sans-serif; font-size: 24px">2 / 5</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{dem}}" as="s" hint-placeholder-count="5">
+          <div style="{{s.style}}"></div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background: #1E1E23; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; color: #F07A6E">Komuniści</div>
+        <div style="font-family: Oswald, sans-serif; font-size: 24px">4 / 5</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{kom}}" as="s" hint-placeholder-count="5">
+          <div style="{{s.style}}"></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #1E1E23; border-radius: 12px; padding: 16px 20px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9C3B8" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>
+      <span style="font-size: 18px">Po głosowaniu wyeliminowano: <strong style="font-weight: 600">Gracz 07</strong></span>
+    </div>
+    <div style="font-size: 16px; color: #A8A29A">Następny lider: Gracz 06</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const slot = (on, color, fresh) => ({ style: 'height: 44px; border-radius: 6px; box-sizing: border-box; ' + (on ? 'background: ' + color + ';' + (fresh ? ' outline: 3px solid #FFFFFF; outline-offset: 2px;' : '') : 'border: 2px dashed #3A3A42;') });
+    return {
+      dem: [0,1,2,3,4].map(i => slot(i < 2, '#4A86E0', false)),
+      kom: [0,1,2,3,4].map(i => slot(i < 4, '#D6453B', i === 3))
+    };
+  }
+}
+</script>
+</body>
+</html>

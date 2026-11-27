@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Panel hosta – runda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141417}
+a{color:#E9B949}a:hover{color:#F3D58A}
+button{font-family:inherit;cursor:pointer}
+select{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1080px; background: #141417; color: #F2EDE4; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; padding: 24px">
+<div style="max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: #1E1E23; border-radius: 14px; padding: 14px 20px">
+    <div style="display: flex; align-items: baseline; gap: 14px">
+      <div style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 4px; text-transform: uppercase">Dyktator</div>
+      <div style="font-size: 14px; color: #A8A29A">Panel hosta · Runda 4</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px">
+      <span style="padding: 6px 12px; border-radius: 999px; background: #2A2A31; color: #A8A29A">✓ Wybór zastępcy</span>
+      <span style="padding: 6px 12px; border-radius: 999px; background: #E9B949; color: #2B2414; font-weight: 600">Głosowanie</span>
+      <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3A3A42; color: #A8A29A">Agenda</span>
+      <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3A3A42; color: #A8A29A">Koniec rundy</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+      <div style="font-family: Oswald, sans-serif; font-size: 30px; font-variant-numeric: tabular-nums; margin-right: 6px">08:42</div>
+      <button type="button" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #3A3A42; background: #2A2A31; color: #F2EDE4; font-size: 14px">Pauza</button>
+      <button type="button" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #3A3A42; background: #2A2A31; color: #F2EDE4; font-size: 14px">+1 min</button>
+      <button type="button" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #3A3A42; background: #2A2A31; color: #F2EDE4; font-size: 14px">Cofnij</button>
+      <button type="button" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #E9B949; background: transparent; color: #E9B949; font-size: 14px">Ukryj tajne dane</button>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+    <div style="flex: 999 1 560px; min-width: 0; background: #1E1E23; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+        <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase">Gracze i głosy</div>
+        <div style="font-size: 13px; color: #A8A29A">Lider: Gracz 05 · Zastępca: Gracz 09</div>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="min-width: 620px; display: flex; flex-direction: column">
+          <div style="display: grid; grid-template-columns: 120px 170px 1fr 130px; gap: 12px; padding: 8px 10px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #8F8A82; border-bottom: 1px solid #34343C">
+            <span>Gracz</span><span>Rola (tajna)</span><span>Głos</span><span>Status</span>
+          </div>
+          <sc-for list="{{players}}" as="p" hint-placeholder-count="12">
+            <div style="{{p.row}}">
+              <span style="{{p.nameStyle}}">{{p.name}}</span>
+              <span style="{{p.roleStyle}}">{{p.role}}</span>
+              <div style="display: flex; gap: 6px">
+                <button type="button" style="{{p.yes}}">Za</button>
+                <button type="button" style="{{p.no}}">Przeciw</button>
+                <button type="button" style="{{p.none}}">Brak</button>
+              </div>
+              <span style="{{p.statusStyle}}">{{p.status}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+      <div style="background: #1E1E23; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase">Wynik głosowania</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <div style="background: #17301F; border-radius: 10px; padding: 10px 12px"><div style="font-size: 12px; color: #9FD8B0; text-transform: uppercase; letter-spacing: 1px">Za</div><div style="font-family: Oswald, sans-serif; font-size: 34px">6</div></div>
+          <div style="background: #3A1513; border-radius: 10px; padding: 10px 12px"><div style="font-size: 12px; color: #F5B5AE; text-transform: uppercase; letter-spacing: 1px">Przeciw</div><div style="font-family: Oswald, sans-serif; font-size: 34px">2</div></div>
+          <div style="background: #2A2A31; border-radius: 10px; padding: 10px 12px"><div style="font-size: 12px; color: #C9C3B8; text-transform: uppercase; letter-spacing: 1px">Nieważne</div><div style="font-family: Oswald, sans-serif; font-size: 34px">2</div></div>
+        </div>
+        <div style="font-size: 14px; color: #C9C3B8; line-height: 1.5">Głos Gracza 07 zostanie unieważniony, bo zgłoszono do niego strzał. Remis oznacza odrzucenie.</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+          <span style="font-size: 15px; color: #9FD8B0">Prognoza: przechodzi (6 : 2)</span>
+          <button type="button" style="height: 44px; padding: 0 18px; border-radius: 8px; border: none; background: #E9B949; color: #2B2414; font-weight: 600; font-size: 14px">Zakończ głosowanie</button>
+        </div>
+      </div>
+
+      <div style="background: #1E1E23; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase">Strzały i umiejętności</div>
+          <span style="font-size: 12px; color: #8F8A82">ogłaszane po głosowaniu</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #A8A29A">Strzelec
+            <select style="height: 44px; border-radius: 8px; border: 1px solid #3A3A42; background: #2A2A31; color: #F2EDE4; padding: 0 10px; font-size: 14px"><option>Gracz 02 · Komunista (1 strzał)</option><option>Gracz 11 · Agent (dostępny)</option></select>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #A8A29A">Cel
+            <select style="height: 44px; border-radius: 8px; border: 1px solid #3A3A42; background: #2A2A31; color: #F2EDE4; padding: 0 10px; font-size: 14px"><option>Wybierz gracza…</option></select>
+          </label>
+        </div>
+        <button type="button" style="height: 44px; border-radius: 8px; border: 1px solid #D6453B; background: transparent; color: #F5B5AE; font-size: 14px">Zgłoś strzał</button>
+        <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #34343C; padding-top: 12px; font-size: 14px">
+          <div style="display: flex; justify-content: space-between; gap: 8px"><span>Agent (Gracz 11) → Gracz 07</span><span style="color: #F5B5AE">strzał · oczekuje</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px"><span>Doktor (Gracz 04) chroni → Gracz 09</span><span style="color: #9FD8B0">ochrona</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px"><span>Detektyw (Gracz 10) sprawdza → Gracz 02</span><span style="color: #F07A6E">wynik: Komunista</span></div>
+          <div style="font-size: 12px; color: #8F8A82">Dyktator zawsze wychodzi Detektywowi jako Demokrata.</div>
+        </div>
+      </div>
+
+      <div style="background: #1E1E23; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase">Agenda</div>
+          <span style="font-size: 12px; color: #8F8A82">aktywne w fazie Agenda</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; opacity: 0.55">
+          <button type="button" disabled style="height: 52px; border-radius: 8px; border: 2px solid #4A86E0; background: #15233A; color: #B9D3F7; font-size: 15px; font-weight: 600">Uchwalono demokratyczną</button>
+          <button type="button" disabled style="height: 52px; border-radius: 8px; border: 2px solid #D6453B; background: #3A1513; color: #F5B5AE; font-size: 15px; font-weight: 600">Uchwalono komunistyczną</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: #C9C3B8">
+          <span>Demokraci <strong style="color: #7FB0F5">2 / 5</strong></span>
+          <span>Komuniści <strong style="color: #F07A6E">3 / 5</strong></span>
+          <span>Odrzucone <strong style="color: #E9B949">1 / 2</strong></span>
+          <span>Dyktator: <strong style="color: #9FD8B0">żyje</strong></span>
+        </div>
+      </div>
+
+      <div style="background: #1E1E23; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase">Dziennik</div>
+        <sc-for list="{{log}}" as="l" hint-placeholder-count="4">
+          <div style="display: flex; gap: 12px; font-size: 13px"><span style="color: #8F8A82; font-variant-numeric: tabular-nums">{{l.t}}</span><span style="color: #E5DFD4">{{l.x}}</span></div>
+        </sc-for>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1220}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const data = [
+      [1, 'Demokrata', 'd', 'za'], [2, 'Komunista', 'k', 'za'], [3, 'Demokrata', 'd', 'dead'],
+      [4, 'Doktor', 'd', 'przeciw'], [5, 'Demokrata', 'd', 'za'], [6, 'Szaleniec', 'n', 'za'],
+      [7, 'Komunista', 'k', 'przeciw'], [8, 'Demokrata', 'd', 'dead'], [9, 'Demokrata', 'd', 'za'],
+      [10, 'Detektyw', 'd', 'przeciw'], [11, 'Agent Specjalny', 'n', 'brak'], [12, 'Dyktator', 'k', 'za']
+    ];
+    const roleColor = { d: '#7FB0F5', k: '#F07A6E', n: '#D8B4F0' };
+    const pill = (on, bg, fg) => 'height: 32px; padding: 0 10px; border-radius: 6px; font-size: 13px; ' + (on ? 'border: none; background: ' + bg + '; color: ' + fg + '; font-weight: 600;' : 'border: 1px solid #3A3A42; background: transparent; color: #8F8A82;');
+    const players = data.map(([n, role, f, v]) => {
+      const dead = v === 'dead';
+      const status = dead ? 'Wyeliminowany' : n === 7 ? 'Cel strzału' : n === 5 ? 'Lider' : n === 9 ? 'Zastępca' : 'Żyje';
+      return {
+        name: 'Gracz ' + String(n).padStart(2, '0'),
+        role,
+        row: 'display: grid; grid-template-columns: 120px 170px 1fr 130px; gap: 12px; align-items: center; padding: 6px 10px; border-bottom: 1px solid #26262C;' + (dead ? ' opacity: 0.45;' : ''),
+        nameStyle: 'font-size: 15px;' + (dead ? ' text-decoration: line-through;' : ''),
+        roleStyle: 'font-size: 14px; color: ' + roleColor[f] + ';',
+        yes: pill(v === 'za', '#2F7A4A', '#E8F7EC'),
+        no: pill(v === 'przeciw', '#B23A31', '#FCE9E7'),
+        none: pill(v === 'brak', '#4A4A52', '#F2EDE4'),
+        status,
+        statusStyle: 'font-size: 13px; color: ' + (n === 7 ? '#F5B5AE' : n === 5 || n === 9 ? '#E9B949' : '#A8A29A') + ';'
+      };
+    });
+    const log = [
+      { t: '20:41', x: 'Gracz 05 (lider) wskazał zastępcę: Gracz 09' },
+      { t: '20:44', x: 'Detektyw sprawdził Gracza 02' },
+      { t: '20:47', x: 'Doktor chroni Gracza 09' },
+      { t: '20:49', x: 'Agent zgłosił strzał do Gracza 07' }
+    ];
+    return { players, log };
+  }
+}
+</script>
+</body>
+</html>

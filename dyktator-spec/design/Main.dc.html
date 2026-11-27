@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zegar – głosowanie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F2EDE4}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #141417; color: #F2EDE4; font-family: Inter, system-ui, sans-serif; display: flex; padding: 40px; gap: 32px">
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 24px; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 6px; text-transform: uppercase">Dyktator</div>
+      <div style="font-family: Oswald, sans-serif; font-size: 22px; letter-spacing: 2px; color: #A8A29A; text-transform: uppercase">Runda 4</div>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #1E1E23; border-radius: 16px; padding: 24px">
+      <div style="font-family: Oswald, sans-serif; font-size: 28px; letter-spacing: 4px; text-transform: uppercase; color: #E9B949">Głosowanie</div>
+      <div style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 170px; line-height: 1; font-variant-numeric: tabular-nums">08:42</div>
+      <div style="font-size: 18px; color: #C9C3B8">Udaj się do Pokoju Gry i oddaj głos: popieram / sprzeciw</div>
+      <div style="display: flex; gap: 16px; margin-top: 16px">
+        <div style="display: flex; flex-direction: column; align-items: center; background: #2A2A31; border-radius: 12px; padding: 12px 28px; min-width: 180px">
+          <div style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #A8A29A">Lider</div>
+          <div style="font-family: Oswald, sans-serif; font-size: 30px">Gracz 05</div>
+        </div>
+        <div style="display: flex; align-items: center; color: #A8A29A">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; background: #2A2A31; border-radius: 12px; padding: 12px 28px; min-width: 180px">
+          <div style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #A8A29A">Zastępca</div>
+          <div style="font-family: Oswald, sans-serif; font-size: 30px">Gracz 09</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+      <div style="background: #1E1E23; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; color: #7FB0F5">Demokraci</div>
+          <div style="font-family: Oswald, sans-serif; font-size: 24px">2 / 5</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{dem}}" as="s" hint-placeholder-count="5">
+            <div style="{{s.style}}"></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="background: #1E1E23; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; color: #F07A6E">Komuniści</div>
+          <div style="font-family: Oswald, sans-serif; font-size: 24px">3 / 5</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{kom}}" as="s" hint-placeholder-count="5">
+            <div style="{{s.style}}"></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px; background: #2B2414; border-radius: 12px; padding: 12px 18px; color: #F3D58A; font-size: 16px">
+      <span style="font-family: Oswald, sans-serif; letter-spacing: 1px; text-transform: uppercase">Odrzucone głosowania</span>
+      <span style="width: 16px; height: 16px; border-radius: 50%; background: #E9B949"></span>
+      <span style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #E9B949; box-sizing: border-box"></span>
+      <span style="color: #E8DCC0">Kolejne odrzucenie = losowa agenda</span>
+    </div>
+  </div>
+
+  <div style="width: 300px; display: flex; flex-direction: column; gap: 12px; background: #1E1E23; border-radius: 16px; padding: 20px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <div style="font-family: Oswald, sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase">Gracze</div>
+      <div style="font-size: 14px; color: #A8A29A">10 / 12 żyje</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{players}}" as="p" hint-placeholder-count="12">
+        <div style="{{p.row}}">
+          <span style="{{p.nameStyle}}">{{p.name}}</span>
+          <span style="{{p.badgeStyle}}">{{p.badge}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top: auto; border-top: 1px solid #34343C; padding-top: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #A8A29A">Kolejni liderzy</div>
+      <div style="font-size: 15px; color: #E5DFD4">Gracz 06 · Gracz 07 · Gracz 09</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const slot = (on, color) => ({ style: 'height: 44px; border-radius: 6px; box-sizing: border-box; ' + (on ? 'background: ' + color + ';' : 'border: 2px dashed #3A3A42;') });
+    const dem = [0,1,2,3,4].map(i => slot(i < 2, '#4A86E0'));
+    const kom = [0,1,2,3,4].map(i => slot(i < 3, '#D6453B'));
+    const dead = [3, 8];
+    const players = Array.from({ length: 12 }, (_, i) => {
+      const n = i + 1;
+      const isDead = dead.includes(n);
+      const badge = n === 5 ? 'Lider' : n === 9 ? 'Zastępca' : isDead ? 'Wyeliminowany' : '';
+      const hl = n === 5 || n === 9;
+      return {
+        name: 'Gracz ' + String(n).padStart(2, '0'),
+        badge,
+        row: 'display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-radius: 8px; ' + (hl ? 'background: #2E2A1C;' : ''),
+        nameStyle: 'font-size: 16px; ' + (isDead ? 'color: #77736C; text-decoration: line-through;' : 'color: #F2EDE4;'),
+        badgeStyle: 'font-size: 12px; letter-spacing: 1px; text-transform: uppercase; ' + (hl ? 'color: #E9B949;' : 'color: #8F8A82;')
+      };
+    });
+    return { dem, kom, players };
+  }
+}
+</script>
+</body>
+</html>

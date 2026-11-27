@@ -1,6 +1,7 @@
 import { ROLE_INFO } from '../../../game/roles';
 import type { PublicState } from '../../../game/publicView';
 import { AgendaTrack, FACTION_COLORS, reasonText, timerView, winnerName } from '../ui/game-ui';
+import { HeaderRight } from './FullscreenButton';
 
 /** Ostatnia szansa (do zaprojektowania). */
 export function ZegarLastChance({ state, now }: { state: PublicState; now: number }) {
@@ -10,7 +11,7 @@ export function ZegarLastChance({ state, now }: { state: PublicState; now: numbe
     <div style={{ width: 1280, height: 800, display: 'flex', flexDirection: 'column', padding: 40, gap: 24 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="display" style={{ fontWeight: 700, fontSize: 32, letterSpacing: 6 }}>Dyktator</div>
-        <div className="display" style={{ fontSize: 22, letterSpacing: 2, color: 'var(--text-3)' }}>Ostatnia szansa</div>
+        <HeaderRight><div className="display" style={{ fontSize: 22, letterSpacing: 2, color: 'var(--text-3)' }}>Ostatnia szansa</div></HeaderRight>
       </div>
 
       <div className="announce-pop" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, background: 'var(--kom-bg)', border: '2px solid var(--kom)', borderRadius: 20, padding: 28 }}>
@@ -61,7 +62,7 @@ export function ZegarGameOver({ state }: { state: PublicState }) {
     <div style={{ width: 1280, height: 800, display: 'flex', flexDirection: 'column', padding: 40, gap: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="display" style={{ fontWeight: 700, fontSize: 32, letterSpacing: 6 }}>Dyktator</div>
-        <div className="display" style={{ fontSize: 22, letterSpacing: 2, color: 'var(--text-3)' }}>Koniec gry · runda {state.round}</div>
+        <HeaderRight><div className="display" style={{ fontSize: 22, letterSpacing: 2, color: 'var(--text-3)' }}>Koniec gry · runda {state.round}</div></HeaderRight>
       </div>
 
       <div className="announce-pop" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, background: c.bg, border: `2px solid ${c.main}`, borderRadius: 20, padding: '28px 32px' }}>

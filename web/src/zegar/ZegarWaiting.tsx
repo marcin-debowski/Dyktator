@@ -1,5 +1,6 @@
 import type { PublicState } from '../../../game/publicView';
 import { Icon } from '../ui/common';
+import { HeaderRight } from './FullscreenButton';
 
 /** Poczekalnia (do zaprojektowania): „Połączono z grą, czekamy na hosta” + logo. */
 export function ZegarWaiting({ state, code }: { state: PublicState; code: string }) {
@@ -8,9 +9,11 @@ export function ZegarWaiting({ state, code }: { state: PublicState; code: string
     <div style={{ width: 1280, height: 800, padding: 48, display: 'flex', flexDirection: 'column', gap: 28 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="display" style={{ fontWeight: 700, fontSize: 26, letterSpacing: 6 }}>Dyktator · Zegar</div>
-        <div style={{ fontSize: 15, color: 'var(--text-3)' }}>
-          Kod gry <span className="display" style={{ color: 'var(--text)', letterSpacing: 4, fontSize: 18, marginLeft: 6 }}>{code}</span>
-        </div>
+        <HeaderRight>
+          <div style={{ fontSize: 15, color: 'var(--text-3)' }}>
+            Kod gry <span className="display" style={{ color: 'var(--text)', letterSpacing: 4, fontSize: 18, marginLeft: 6 }}>{code}</span>
+          </div>
+        </HeaderRight>
       </div>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26, background: 'var(--surface)', borderRadius: 20, padding: 40 }}>

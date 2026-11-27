@@ -1,4 +1,5 @@
 import { Icon, Stage, navigate } from './ui/common';
+import { enterFullscreen } from './ui/fullscreen';
 
 const tile = {
   display: 'flex',
@@ -23,7 +24,10 @@ export function Start() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 24, width: '100%', maxWidth: 960 }}>
-          <button type="button" onClick={() => navigate('/zegar')} style={{ ...tile, border: '2px solid var(--border)' }}>
+          <button type="button" onClick={() => {
+              void enterFullscreen();
+              navigate('/zegar');
+            }} style={{ ...tile, border: '2px solid var(--border)' }}>
             <div style={{ width: 64, height: 64, borderRadius: 14, background: 'var(--gold-bg)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{Icon.clock()}</div>
             <div className="display" style={{ fontWeight: 500, fontSize: 40, letterSpacing: 3 }}>Zegar</div>
             <div style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--text-2)' }}>

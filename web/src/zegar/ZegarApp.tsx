@@ -9,6 +9,7 @@ import { ZegarPhase } from './ZegarPhase';
 import { ZegarWaiting } from './ZegarWaiting';
 import { ScreenTransition, type EnterVariant } from './ScreenTransition';
 import { HiddenLeave } from './HiddenLeave';
+import { enterFullscreen } from '../ui/fullscreen';
 
 const CODE_KEY = 'dyktator.zegar.code';
 /** Jak długo pokazywać ogłoszenie (albo do kolejnej akcji hosta). */
@@ -83,6 +84,7 @@ export function ZegarApp() {
             pending={pending || (!!code && !state)}
             disabled={offline}
             onSubmit={(c) => {
+              void enterFullscreen(); // dotknięcie „Połącz z grą” = gest użytkownika
               setError('');
               setPending(true);
               localStorage.setItem(CODE_KEY, c);

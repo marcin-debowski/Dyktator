@@ -1,0 +1,15 @@
+{
+  "name": "Dyktator – Zegar",
+  "short_name": "Dyktator",
+  "description": "Publiczny zegar gry Dyktator",
+  "start_url": "/zegar",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#141417",
+  "theme_color": "#141417",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

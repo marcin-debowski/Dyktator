@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { PublicAnnouncement, PublicState } from '../../../game/publicView';
 import { Icon } from '../ui/common';
 import { AgendaTrack } from '../ui/game-ui';
+import { HeaderRight } from './FullscreenButton';
 
 /** Pełnoekranowe ogłoszenie: uchwalona agenda (projekt ZegarAgenda) albo wynik głosowania. */
 export function ZegarAnnouncement({ state, announcement: a }: { state: PublicState; announcement: PublicAnnouncement }) {
@@ -14,9 +15,10 @@ export function ZegarAnnouncement({ state, announcement: a }: { state: PublicSta
     <div style={{ width: 1280, height: 800, display: 'flex', flexDirection: 'column', padding: 40, gap: 24 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="display" style={{ fontWeight: 700, fontSize: 32, letterSpacing: 6 }}>Dyktator</div>
-        <div className="display" style={{ fontSize: 22, letterSpacing: 2, color: 'var(--text-3)' }}>
+        <HeaderRight><div className="display" style={{ fontSize: 22, letterSpacing: 2, color: 'var(--text-3)' }}>
           Runda {round} · {sub}
         </div>
+        </HeaderRight>
       </div>
 
       {a.kind === 'agenda' ? <AgendaHero a={a} /> : <VoteHero a={a} rejections={state.rejections} />}

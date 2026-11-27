@@ -393,6 +393,27 @@ input::placeholder {
   to { width: calc(100% - 32px); }
 }
 
+/* Ikona pełnego ekranu w nagłówku Zegara – wygląda jak część napisu „Runda N”. */
+.fs-icon {
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px 0;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 120ms ease, background 120ms ease;
+}
+.fs-icon:hover,
+.fs-icon:active {
+  color: var(--gold);
+  background: var(--surface);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .announce-pop, .timer-expired, .slot-fresh, .flip-inner, .waiting-dots::after,
   .scr-in-soft, .scr-in-big, .announce-word { animation: none !important; }

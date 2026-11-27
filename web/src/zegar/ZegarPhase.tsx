@@ -1,6 +1,7 @@
 import type { PublicState } from '../../../game/publicView';
 import { Icon } from '../ui/common';
 import { AgendaTrack, PHASE_NAME, RejectionDots, timerView } from '../ui/game-ui';
+import { HeaderRight } from './FullscreenButton';
 
 function hintFor(state: PublicState): string {
   switch (state.phase) {
@@ -28,7 +29,7 @@ export function ZegarPhase({ state, now }: { state: PublicState; now: number }) 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 24, minWidth: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div className="display" style={{ fontWeight: 700, fontSize: 32, letterSpacing: 6 }}>Dyktator</div>
-          <div className="display" style={{ fontSize: 22, letterSpacing: 2, color: 'var(--text-3)' }}>Runda {state.round}</div>
+          <HeaderRight><div className="display" style={{ fontSize: 22, letterSpacing: 2, color: 'var(--text-3)' }}>Runda {state.round}</div></HeaderRight>
         </div>
 
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'var(--surface)', borderRadius: 16, padding: 24 }}>

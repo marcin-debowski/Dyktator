@@ -43,7 +43,8 @@ Adres zależy od sieci. Przy hotspocie Windows to zwykle `192.168.137.1`, w domo
 ### Wskazówki
 
 - **Tablet poziomo**, ustaw wyłączanie ekranu na „nigdy” (albo jak najdłużej). Przeglądarka po zwykłym `http://` nie może sama blokować wygaszania.
-- Na tablecie warto dodać stronę do ekranu głównego („Dodaj do ekranu głównego”), wtedy otwiera się na pełnym ekranie.
+- **Pełny ekran:** Zegar przechodzi na pełny ekran sam po dotknięciu „Połącz z grą” (albo kafelka „Zegar” na starcie). W nagłówku, obok numeru rundy, jest przełącznik: ⛶ włącza pełny ekran, a na pełnym ekranie w tym samym miejscu jest ikona „zmniejsz”, która wraca do zwykłego widoku.
+- **Na iPadzie** (i dla pewności na każdym tablecie) dodaj stronę do ekranu głównego: Safari → Udostępnij → „Do ekranu początkowego”, Chrome → ⋮ → „Dodaj do ekranu głównego”. Ikona otwiera wtedy Zegar od razu, bez paska przeglądarki.
 - **Odświeżenie strony nic nie psuje.** Zegar pamięta kod i sam się połączy, host wraca do swojej gry.
 - **Odłączenie Zegara na tablecie:** przytrzymaj logo „DYKTATOR” w lewym górnym rogu przez 2 sekundy i potwierdź „Odłącz”. Tablet wróci do ekranu wpisywania kodu. Z laptopa to samo zrobi „Wygeneruj nowy kod”.
 - **Restart serwera nic nie psuje.** Każde zdarzenie jest od razu zapisywane do `data/games/<id>.json`. Po ponownym `npm start` gra jest dalej tam, gdzie była.
